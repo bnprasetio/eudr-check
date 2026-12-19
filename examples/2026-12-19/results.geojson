@@ -1,0 +1,638 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "P01",
+    "status": "deforestation_detected",
+    "risk": "high",
+    "area_ha": 10.022,
+    "forest2020_ha": 9.859,
+    "forest2020_pct": 98.4,
+    "hansen_loss_post_cutoff_ha": 1.013,
+    "hansen_loss_in_forest2020_ha": 1.013,
+    "tmf_forest2020_ha": 9.81,
+    "tmf_deforested_post_cutoff_ha": 0.0,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": 2023,
+    "notes": "only Hansen shows deforestation: check recent imagery"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.951774,
+       -0.2
+      ],
+      [
+       101.950822,
+       -0.198969
+      ],
+      [
+       101.949588,
+       -0.198196
+      ],
+      [
+       101.948046,
+       -0.199059
+      ],
+      [
+       101.948599,
+       -0.200675
+      ],
+      [
+       101.94969,
+       -0.20136
+      ],
+      [
+       101.951278,
+       -0.201602
+      ],
+      [
+       101.951774,
+       -0.2
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "P02",
+    "status": "deforestation_detected",
+    "risk": "high",
+    "area_ha": 3.543,
+    "forest2020_ha": 0.0,
+    "forest2020_pct": 0.0,
+    "hansen_loss_post_cutoff_ha": 0.507,
+    "hansen_loss_in_forest2020_ha": 0.0,
+    "tmf_forest2020_ha": 0.516,
+    "tmf_deforested_post_cutoff_ha": 0.179,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": null,
+    "notes": "only TMF shows deforestation: check recent imagery; TMF maps 2020 forest that GFC2020 does not: baseline disagreement; tree cover loss 2021+ outside GFC2020 forest (often plantation harvest)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       101.990993,
+       -0.17
+      ],
+      [
+       101.99079,
+       -0.16901
+      ],
+      [
+       101.989784,
+       -0.169055
+      ],
+      [
+       101.989305,
+       -0.169665
+      ],
+      [
+       101.988991,
+       -0.170486
+      ],
+      [
+       101.989727,
+       -0.171197
+      ],
+      [
+       101.990531,
+       -0.170666
+      ],
+      [
+       101.990993,
+       -0.17
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "P03",
+    "status": "forest_no_change",
+    "risk": "low",
+    "area_ha": 16.687,
+    "forest2020_ha": 0.0,
+    "forest2020_pct": 0.0,
+    "hansen_loss_post_cutoff_ha": 0.0,
+    "hansen_loss_in_forest2020_ha": 0.0,
+    "tmf_forest2020_ha": 0.765,
+    "tmf_deforested_post_cutoff_ha": 0.0,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": null,
+    "notes": "TMF maps 2020 forest that GFC2020 does not: baseline disagreement"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       102.252337,
+       0.25
+      ],
+      [
+       102.25106,
+       0.251329
+      ],
+      [
+       102.249479,
+       0.252283
+      ],
+      [
+       102.247465,
+       0.251221
+      ],
+      [
+       102.248153,
+       0.249111
+      ],
+      [
+       102.249605,
+       0.248269
+      ],
+      [
+       102.251627,
+       0.24796
+      ],
+      [
+       102.252337,
+       0.25
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "P04",
+    "status": "deforestation_detected",
+    "risk": "high",
+    "area_ha": 7.095,
+    "forest2020_ha": 1.287,
+    "forest2020_pct": 18.1,
+    "hansen_loss_post_cutoff_ha": 0.084,
+    "hansen_loss_in_forest2020_ha": 0.076,
+    "tmf_forest2020_ha": 3.522,
+    "tmf_deforested_post_cutoff_ha": 0.008,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": 2024,
+    "notes": "only Hansen shows deforestation: check recent imagery"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       103.051375,
+       -1.7
+      ],
+      [
+       103.051118,
+       -1.698599
+      ],
+      [
+       103.049688,
+       -1.698635
+      ],
+      [
+       103.049023,
+       -1.69953
+      ],
+      [
+       103.048597,
+       -1.700675
+      ],
+      [
+       103.04961,
+       -1.701708
+      ],
+      [
+       103.050766,
+       -1.700961
+      ],
+      [
+       103.051375,
+       -1.7
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "P05",
+    "status": "forest_no_change",
+    "risk": "low",
+    "area_ha": 2.084,
+    "forest2020_ha": 2.084,
+    "forest2020_pct": 100.0,
+    "hansen_loss_post_cutoff_ha": 0.0,
+    "hansen_loss_in_forest2020_ha": 0.0,
+    "tmf_forest2020_ha": 2.084,
+    "tmf_deforested_post_cutoff_ha": 0.0,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": null,
+    "notes": "overlaps Q05 by 1.10 ha"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       102.800843,
+       -1.95
+      ],
+      [
+       102.800375,
+       -1.94953
+      ],
+      [
+       102.799819,
+       -1.949209
+      ],
+      [
+       102.7991,
+       -1.949567
+      ],
+      [
+       102.799332,
+       -1.950321
+      ],
+      [
+       102.799862,
+       -1.950604
+      ],
+      [
+       102.800567,
+       -1.950711
+      ],
+      [
+       102.800843,
+       -1.95
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "P06",
+    "status": "no_forest_2020",
+    "risk": "low",
+    "area_ha": 13.307,
+    "forest2020_ha": 0.0,
+    "forest2020_pct": 0.0,
+    "hansen_loss_post_cutoff_ha": 0.0,
+    "hansen_loss_in_forest2020_ha": 0.0,
+    "tmf_forest2020_ha": 0.0,
+    "tmf_deforested_post_cutoff_ha": 0.0,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": null,
+    "notes": ""
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       110.401843,
+       -1.9
+      ],
+      [
+       110.401528,
+       -1.898084
+      ],
+      [
+       110.399564,
+       -1.898091
+      ],
+      [
+       110.398669,
+       -1.899359
+      ],
+      [
+       110.398114,
+       -1.900908
+      ],
+      [
+       110.399462,
+       -1.902355
+      ],
+      [
+       110.401071,
+       -1.901342
+      ],
+      [
+       110.401843,
+       -1.9
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "P07",
+    "status": "forest_no_change",
+    "risk": "low",
+    "area_ha": 5.003,
+    "forest2020_ha": 5.001,
+    "forest2020_pct": 100.0,
+    "hansen_loss_post_cutoff_ha": 0.0,
+    "hansen_loss_in_forest2020_ha": 0.0,
+    "tmf_forest2020_ha": 5.001,
+    "tmf_deforested_post_cutoff_ha": 0.0,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": null,
+    "notes": ""
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       110.101331,
+       -1.55
+      ],
+      [
+       110.100583,
+       -1.549269
+      ],
+      [
+       110.099726,
+       -1.5488
+      ],
+      [
+       110.098603,
+       -1.549327
+      ],
+      [
+       110.098944,
+       -1.550509
+      ],
+      [
+       110.099788,
+       -1.550927
+      ],
+      [
+       110.100864,
+       -1.551084
+      ],
+      [
+       110.101331,
+       -1.55
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "P08",
+    "status": "no_forest_2020",
+    "risk": "low",
+    "area_ha": 8.875,
+    "forest2020_ha": 0.0,
+    "forest2020_pct": 0.0,
+    "hansen_loss_post_cutoff_ha": 0.0,
+    "hansen_loss_in_forest2020_ha": 0.0,
+    "tmf_forest2020_ha": 0.022,
+    "tmf_deforested_post_cutoff_ha": 0.0,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": null,
+    "notes": ""
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       113.901473,
+       -2.2
+      ],
+      [
+       113.901245,
+       -2.19844
+      ],
+      [
+       113.899636,
+       -2.198408
+      ],
+      [
+       113.898916,
+       -2.199478
+      ],
+      [
+       113.898489,
+       -2.200727
+      ],
+      [
+       113.899558,
+       -2.201934
+      ],
+      [
+       113.900893,
+       -2.201119
+      ],
+      [
+       113.901473,
+       -2.2
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "P09",
+    "status": "forest_no_change",
+    "risk": "low",
+    "area_ha": 20.847,
+    "forest2020_ha": 20.623,
+    "forest2020_pct": 98.9,
+    "hansen_loss_post_cutoff_ha": 0.0,
+    "hansen_loss_in_forest2020_ha": 0.0,
+    "tmf_forest2020_ha": 17.101,
+    "tmf_deforested_post_cutoff_ha": 0.0,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": null,
+    "notes": ""
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       140.40279,
+       -7.6
+      ],
+      [
+       140.401207,
+       -7.598499
+      ],
+      [
+       140.399448,
+       -7.597601
+      ],
+      [
+       140.397121,
+       -7.598626
+      ],
+      [
+       140.397778,
+       -7.60106
+      ],
+      [
+       140.399568,
+       -7.601876
+      ],
+      [
+       140.401749,
+       -7.602175
+      ],
+      [
+       140.40279,
+       -7.6
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "Q01",
+    "status": "no_forest_2020",
+    "risk": "low",
+    "area_ha": 5.536,
+    "forest2020_ha": 0.0,
+    "forest2020_pct": 0.0,
+    "hansen_loss_post_cutoff_ha": 0.422,
+    "hansen_loss_in_forest2020_ha": 0.0,
+    "tmf_forest2020_ha": 0.0,
+    "tmf_deforested_post_cutoff_ha": 0.0,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": null,
+    "notes": "repaired invalid geometry (Self-intersection[110.4515 -1.9485]); tree cover loss 2021+ outside GFC2020 forest (often plantation harvest)"
+   },
+   "geometry": {
+    "type": "MultiPolygon",
+    "coordinates": [
+     [
+      [
+       [
+        110.45,
+        -1.947
+       ],
+       [
+        110.45150000000001,
+        -1.9485
+       ],
+       [
+        110.45,
+        -1.95
+       ],
+       [
+        110.45,
+        -1.947
+       ]
+      ]
+     ],
+     [
+      [
+       [
+        110.453,
+        -1.95
+       ],
+       [
+        110.45150000000001,
+        -1.9485
+       ],
+       [
+        110.453,
+        -1.947
+       ],
+       [
+        110.453,
+        -1.95
+       ]
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "plot_id": "Q05",
+    "status": "forest_no_change",
+    "risk": "low",
+    "area_ha": 1.67,
+    "forest2020_ha": 1.669,
+    "forest2020_pct": 100.0,
+    "hansen_loss_post_cutoff_ha": 0.0,
+    "hansen_loss_in_forest2020_ha": 0.0,
+    "tmf_forest2020_ha": 1.669,
+    "tmf_deforested_post_cutoff_ha": 0.0,
+    "tmf_degraded_post_cutoff_ha": 0.0,
+    "first_loss_year": null,
+    "notes": "overlaps P05 by 1.10 ha"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       102.801225,
+       -1.9502
+      ],
+      [
+       102.800836,
+       -1.949779
+      ],
+      [
+       102.800332,
+       -1.949464
+      ],
+      [
+       102.799702,
+       -1.949816
+      ],
+      [
+       102.799928,
+       -1.950475
+      ],
+      [
+       102.800373,
+       -1.950755
+      ],
+      [
+       102.801022,
+       -1.950854
+      ],
+      [
+       102.801225,
+       -1.9502
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

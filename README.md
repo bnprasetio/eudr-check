@@ -80,7 +80,30 @@ Outputs go to `outputs/`: `qa_report.csv`, `results.csv`, `results.geojson`, `ma
 
 The notebook `notebooks/indonesia_plot_check.ipynb` walks through the same steps with an interactive map of the reference layers.
 
-<!-- Add a screenshot of outputs/map.html here after the first run. -->
+## Example run (19 December 2026)
+
+Full outputs of a run on the sample plots are in [`examples/2026-12-19/`](examples/2026-12-19/): `results.csv`, `results.geojson`, `qa_report.csv`, `summary.md` and the interactive `map.html`.
+
+![Overview map and one panel per plot, coloured by status](docs/results_2026-12-19.png)
+
+Geometry QA passed 11 of the 15 submitted plots. It excluded one with swapped lat/lon, one sliver, one point and one duplicate ID, repaired a self-intersecting polygon (Q01) and flagged the overlap between P05 and Q05.
+
+| Plot | Status | Area (ha) | 2020 forest, GFC2020 (ha) | Loss in 2020 forest after 2020: Hansen / TMF (ha) | Note |
+|---|---|---:|---:|---:|---|
+| P01 | deforestation detected | 10.0 | 9.9 | 1.01 / 0 | only Hansen; first loss 2023 |
+| P02 | deforestation detected | 3.5 | 0 | 0 / 0.18 | only TMF; baselines disagree |
+| P04 | deforestation detected | 7.1 | 1.3 | 0.08 / 0.01 | only Hansen; first loss 2024 |
+| P03 | forest, no change | 16.7 | 0 | 0 / 0 | TMF maps 0.77 ha of 2020 forest |
+| P05, P07, P09, Q05 | forest, no change | 1.7 to 20.8 | 99 to 100% of plot | 0 / 0 | |
+| P06, P08, Q01 | no forest in 2020 | 5.5 to 13.3 | 0 | 0 / 0 | Q01: 0.42 ha loss outside 2020 forest |
+
+What the run shows:
+- All three flagged plots are flagged by one dataset only. That is the pattern the check is built to surface: these are the plots that need a look at recent imagery before anyone draws a conclusion.
+- P04's loss (0.08 ha) sits just above the 0.05 ha threshold, so it may be edge noise on a ~30 m product.
+- GFC2020 and TMF disagree on the 2020 baseline for P02 and P03, which is why the check never relies on a single forest map.
+- Tree cover loss outside 2020 forest (P02, Q01) is reported but not counted as deforestation; in Indonesia it is often a plantation harvest.
+
+The figure is made with `python scripts/make_readme_figure.py examples/2026-12-19/results.geojson docs/results_2026-12-19.png` (needs `matplotlib`).
 
 ## Tests
 
@@ -109,7 +132,9 @@ plotcheck/
   report.py      status rules and output writers
 run_check.py     command-line entry point
 notebooks/       step-by-step walkthrough
-scripts/         generates the synthetic sample plots
+scripts/         sample plots and the README figure
+examples/        dated outputs of real runs
+docs/            README figure
 tests/           pytest suite
 ```
 

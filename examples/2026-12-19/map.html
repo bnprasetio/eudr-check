@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_54c0423b9b9994d4d02db9d9946d08f8 {
+                    position: relative;
+                    width: 100.0vw;
+                    height: 100.0vh;
+
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>/*
+ * Glyphicons Halflings -- the icon font used by folium's default Awesome Markers
+ * (Icon(prefix="glyphicon")). Extracted from Bootstrap 3's glyphicon rules only.
+ *
+ * folium previously loaded netdna's bootstrap-glyphicons.css, which despite its
+ * name ships a full Bootstrap-3 base stylesheet (normalize reset + global `body`
+ * rules) that leaked onto the host page (GH-1820). This file provides just the
+ * @font-face and .glyphicon/.glyphicon-* rules needed for the markers, with no
+ * page-wide side effects. Font files are served from jsDelivr.
+ */
+@font-face{font-family:'Glyphicons Halflings';src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot');src:url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.eot?#iefix') format('embedded-opentype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.woff') format('woff'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.ttf') format('truetype'),url('https://cdn.jsdelivr.net/npm/bootstrap@3.3.7/fonts/glyphicons-halflings-regular.svg#glyphicons-halflingsregular') format('svg');}.glyphicon{position:relative;top:1px;display:inline-block;font-family:'Glyphicons Halflings';font-style:normal;font-weight:normal;line-height:1;-webkit-font-smoothing:antialiased;}
+.glyphicon-asterisk:before{content:"\2a";}
+.glyphicon-plus:before{content:"\2b";}
+.glyphicon-euro:before{content:"\20ac";}
+.glyphicon-minus:before{content:"\2212";}
+.glyphicon-cloud:before{content:"\2601";}
+.glyphicon-envelope:before{content:"\2709";}
+.glyphicon-pencil:before{content:"\270f";}
+.glyphicon-glass:before{content:"\e001";}
+.glyphicon-music:before{content:"\e002";}
+.glyphicon-search:before{content:"\e003";}
+.glyphicon-heart:before{content:"\e005";}
+.glyphicon-star:before{content:"\e006";}
+.glyphicon-star-empty:before{content:"\e007";}
+.glyphicon-user:before{content:"\e008";}
+.glyphicon-film:before{content:"\e009";}
+.glyphicon-th-large:before{content:"\e010";}
+.glyphicon-th:before{content:"\e011";}
+.glyphicon-th-list:before{content:"\e012";}
+.glyphicon-ok:before{content:"\e013";}
+.glyphicon-remove:before{content:"\e014";}
+.glyphicon-zoom-in:before{content:"\e015";}
+.glyphicon-zoom-out:before{content:"\e016";}
+.glyphicon-off:before{content:"\e017";}
+.glyphicon-signal:before{content:"\e018";}
+.glyphicon-cog:before{content:"\e019";}
+.glyphicon-trash:before{content:"\e020";}
+.glyphicon-home:before{content:"\e021";}
+.glyphicon-file:before{content:"\e022";}
+.glyphicon-time:before{content:"\e023";}
+.glyphicon-road:before{content:"\e024";}
+.glyphicon-download-alt:before{content:"\e025";}
+.glyphicon-download:before{content:"\e026";}
+.glyphicon-upload:before{content:"\e027";}
+.glyphicon-inbox:before{content:"\e028";}
+.glyphicon-play-circle:before{content:"\e029";}
+.glyphicon-repeat:before{content:"\e030";}
+.glyphicon-refresh:before{content:"\e031";}
+.glyphicon-list-alt:before{content:"\e032";}
+.glyphicon-flag:before{content:"\e034";}
+.glyphicon-headphones:before{content:"\e035";}
+.glyphicon-volume-off:before{content:"\e036";}
+.glyphicon-volume-down:before{content:"\e037";}
+.glyphicon-volume-up:before{content:"\e038";}
+.glyphicon-qrcode:before{content:"\e039";}
+.glyphicon-barcode:before{content:"\e040";}
+.glyphicon-tag:before{content:"\e041";}
+.glyphicon-tags:before{content:"\e042";}
+.glyphicon-book:before{content:"\e043";}
+.glyphicon-print:before{content:"\e045";}
+.glyphicon-font:before{content:"\e047";}
+.glyphicon-bold:before{content:"\e048";}
+.glyphicon-italic:before{content:"\e049";}
+.glyphicon-text-height:before{content:"\e050";}
+.glyphicon-text-width:before{content:"\e051";}
+.glyphicon-align-left:before{content:"\e052";}
+.glyphicon-align-center:before{content:"\e053";}
+.glyphicon-align-right:before{content:"\e054";}
+.glyphicon-align-justify:before{content:"\e055";}
+.glyphicon-list:before{content:"\e056";}
+.glyphicon-indent-left:before{content:"\e057";}
+.glyphicon-indent-right:before{content:"\e058";}
+.glyphicon-facetime-video:before{content:"\e059";}
+.glyphicon-picture:before{content:"\e060";}
+.glyphicon-map-marker:before{content:"\e062";}
+.glyphicon-adjust:before{content:"\e063";}
+.glyphicon-tint:before{content:"\e064";}
+.glyphicon-edit:before{content:"\e065";}
+.glyphicon-share:before{content:"\e066";}
+.glyphicon-check:before{content:"\e067";}
+.glyphicon-move:before{content:"\e068";}
+.glyphicon-step-backward:before{content:"\e069";}
+.glyphicon-fast-backward:before{content:"\e070";}
+.glyphicon-backward:before{content:"\e071";}
+.glyphicon-play:before{content:"\e072";}
+.glyphicon-pause:before{content:"\e073";}
+.glyphicon-stop:before{content:"\e074";}
+.glyphicon-forward:before{content:"\e075";}
+.glyphicon-fast-forward:before{content:"\e076";}
+.glyphicon-step-forward:before{content:"\e077";}
+.glyphicon-eject:before{content:"\e078";}
+.glyphicon-chevron-left:before{content:"\e079";}
+.glyphicon-chevron-right:before{content:"\e080";}
+.glyphicon-plus-sign:before{content:"\e081";}
+.glyphicon-minus-sign:before{content:"\e082";}
+.glyphicon-remove-sign:before{content:"\e083";}
+.glyphicon-ok-sign:before{content:"\e084";}
+.glyphicon-question-sign:before{content:"\e085";}
+.glyphicon-info-sign:before{content:"\e086";}
+.glyphicon-screenshot:before{content:"\e087";}
+.glyphicon-remove-circle:before{content:"\e088";}
+.glyphicon-ok-circle:before{content:"\e089";}
+.glyphicon-ban-circle:before{content:"\e090";}
+.glyphicon-arrow-left:before{content:"\e091";}
+.glyphicon-arrow-right:before{content:"\e092";}
+.glyphicon-arrow-up:before{content:"\e093";}
+.glyphicon-arrow-down:before{content:"\e094";}
+.glyphicon-share-alt:before{content:"\e095";}
+.glyphicon-resize-full:before{content:"\e096";}
+.glyphicon-resize-small:before{content:"\e097";}
+.glyphicon-exclamation-sign:before{content:"\e101";}
+.glyphicon-gift:before{content:"\e102";}
+.glyphicon-leaf:before{content:"\e103";}
+.glyphicon-eye-open:before{content:"\e105";}
+.glyphicon-eye-close:before{content:"\e106";}
+.glyphicon-warning-sign:before{content:"\e107";}
+.glyphicon-plane:before{content:"\e108";}
+.glyphicon-random:before{content:"\e110";}
+.glyphicon-comment:before{content:"\e111";}
+.glyphicon-magnet:before{content:"\e112";}
+.glyphicon-chevron-up:before{content:"\e113";}
+.glyphicon-chevron-down:before{content:"\e114";}
+.glyphicon-retweet:before{content:"\e115";}
+.glyphicon-shopping-cart:before{content:"\e116";}
+.glyphicon-folder-close:before{content:"\e117";}
+.glyphicon-folder-open:before{content:"\e118";}
+.glyphicon-resize-vertical:before{content:"\e119";}
+.glyphicon-resize-horizontal:before{content:"\e120";}
+.glyphicon-hdd:before{content:"\e121";}
+.glyphicon-bullhorn:before{content:"\e122";}
+.glyphicon-certificate:before{content:"\e124";}
+.glyphicon-thumbs-up:before{content:"\e125";}
+.glyphicon-thumbs-down:before{content:"\e126";}
+.glyphicon-hand-right:before{content:"\e127";}
+.glyphicon-hand-left:before{content:"\e128";}
+.glyphicon-hand-up:before{content:"\e129";}
+.glyphicon-hand-down:before{content:"\e130";}
+.glyphicon-circle-arrow-right:before{content:"\e131";}
+.glyphicon-circle-arrow-left:before{content:"\e132";}
+.glyphicon-circle-arrow-up:before{content:"\e133";}
+.glyphicon-circle-arrow-down:before{content:"\e134";}
+.glyphicon-globe:before{content:"\e135";}
+.glyphicon-tasks:before{content:"\e137";}
+.glyphicon-filter:before{content:"\e138";}
+.glyphicon-fullscreen:before{content:"\e140";}
+.glyphicon-dashboard:before{content:"\e141";}
+.glyphicon-heart-empty:before{content:"\e143";}
+.glyphicon-link:before{content:"\e144";}
+.glyphicon-phone:before{content:"\e145";}
+.glyphicon-usd:before{content:"\e148";}
+.glyphicon-gbp:before{content:"\e149";}
+.glyphicon-sort:before{content:"\e150";}
+.glyphicon-sort-by-alphabet:before{content:"\e151";}
+.glyphicon-sort-by-alphabet-alt:before{content:"\e152";}
+.glyphicon-sort-by-order:before{content:"\e153";}
+.glyphicon-sort-by-order-alt:before{content:"\e154";}
+.glyphicon-sort-by-attributes:before{content:"\e155";}
+.glyphicon-sort-by-attributes-alt:before{content:"\e156";}
+.glyphicon-unchecked:before{content:"\e157";}
+.glyphicon-expand:before{content:"\e158";}
+.glyphicon-collapse-down:before{content:"\e159";}
+.glyphicon-collapse-up:before{content:"\e160";}
+.glyphicon-log-in:before{content:"\e161";}
+.glyphicon-flash:before{content:"\e162";}
+.glyphicon-log-out:before{content:"\e163";}
+.glyphicon-new-window:before{content:"\e164";}
+.glyphicon-record:before{content:"\e165";}
+.glyphicon-save:before{content:"\e166";}
+.glyphicon-open:before{content:"\e167";}
+.glyphicon-saved:before{content:"\e168";}
+.glyphicon-import:before{content:"\e169";}
+.glyphicon-export:before{content:"\e170";}
+.glyphicon-send:before{content:"\e171";}
+.glyphicon-floppy-disk:before{content:"\e172";}
+.glyphicon-floppy-saved:before{content:"\e173";}
+.glyphicon-floppy-remove:before{content:"\e174";}
+.glyphicon-floppy-save:before{content:"\e175";}
+.glyphicon-floppy-open:before{content:"\e176";}
+.glyphicon-credit-card:before{content:"\e177";}
+.glyphicon-transfer:before{content:"\e178";}
+.glyphicon-cutlery:before{content:"\e179";}
+.glyphicon-header:before{content:"\e180";}
+.glyphicon-compressed:before{content:"\e181";}
+.glyphicon-earphone:before{content:"\e182";}
+.glyphicon-phone-alt:before{content:"\e183";}
+.glyphicon-tower:before{content:"\e184";}
+.glyphicon-stats:before{content:"\e185";}
+.glyphicon-sd-video:before{content:"\e186";}
+.glyphicon-hd-video:before{content:"\e187";}
+.glyphicon-subtitles:before{content:"\e188";}
+.glyphicon-sound-stereo:before{content:"\e189";}
+.glyphicon-sound-dolby:before{content:"\e190";}
+.glyphicon-sound-5-1:before{content:"\e191";}
+.glyphicon-sound-6-1:before{content:"\e192";}
+.glyphicon-sound-7-1:before{content:"\e193";}
+.glyphicon-copyright-mark:before{content:"\e194";}
+.glyphicon-registration-mark:before{content:"\e195";}
+.glyphicon-cloud-download:before{content:"\e197";}
+.glyphicon-cloud-upload:before{content:"\e198";}
+.glyphicon-tree-conifer:before{content:"\e199";}
+.glyphicon-tree-deciduous:before{content:"\e200";}
+.glyphicon-briefcase:before{content:"\1f4bc";}
+.glyphicon-calendar:before{content:"\1f4c5";}
+.glyphicon-pushpin:before{content:"\1f4cc";}
+.glyphicon-paperclip:before{content:"\1f4ce";}
+.glyphicon-camera:before{content:"\1f4f7";}
+.glyphicon-lock:before{content:"\1f512";}
+.glyphicon-bell:before{content:"\1f514";}
+.glyphicon-bookmark:before{content:"\1f516";}
+.glyphicon-fire:before{content:"\1f525";}
+.glyphicon-wrench:before{content:"\1f527";}
+</style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+            <div class="folium-map" id="map_54c0423b9b9994d4d02db9d9946d08f8" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_54c0423b9b9994d4d02db9d9946d08f8 = L.map(
+                "map_54c0423b9b9994d4d02db9d9946d08f8",
+                {
+                    center: [0.0, 0.0],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 1,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+            L.control.scale().addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+
+            
+
+        
+    
+            var tile_layer_c7764b1f79c8bbd6d169e23d7e61f637 = L.tileLayer(
+                "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}",
+                {
+  "minZoom": 0,
+  "maxZoom": 18,
+  "maxNativeZoom": 18,
+  "noWrap": false,
+  "attribution": "Tiles \u0026copy; Esri \u0026mdash; Source: Esri, i-cubed, USDA, USGS, AEX, GeoEye, Getmapping, Aerogrid, IGN, IGP, UPR-EGP, and the GIS User Community",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_c7764b1f79c8bbd6d169e23d7e61f637.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_0092261489a5f71116ef66c729bb16d3_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#d7191c", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_0092261489a5f71116ef66c729bb16d3_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_0092261489a5f71116ef66c729bb16d3 = L.geoJson(null, {
+                onEachFeature: geo_json_0092261489a5f71116ef66c729bb16d3_onEachFeature,
+            
+                style: geo_json_0092261489a5f71116ef66c729bb16d3_styler,
+            ...{
+}
+        });
+
+        function geo_json_0092261489a5f71116ef66c729bb16d3_add (data) {
+            geo_json_0092261489a5f71116ef66c729bb16d3
+                .addData(data);
+        }
+            geo_json_0092261489a5f71116ef66c729bb16d3_add({"features": [{"geometry": {"coordinates": [[[101.951774, -0.2], [101.950822, -0.198969], [101.949588, -0.198196], [101.948046, -0.199059], [101.948599, -0.200675], [101.94969, -0.20136], [101.951278, -0.201602], [101.951774, -0.2]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_0092261489a5f71116ef66c729bb16d3.bindTooltip(
+                `<div>
+                     P01: deforestation_detected
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_50e1359db6d517e21ec12a3124d43be5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_688c6cc1d3e1effb7a80335965536416 = $(`<div id="html_688c6cc1d3e1effb7a80335965536416" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: P01<br><b>status</b>: deforestation_detected<br><b>risk</b>: high<br><b>area_ha</b>: 10.022<br><b>forest2020_ha</b>: 9.859<br><b>forest2020_pct</b>: 98.4<br><b>hansen_loss_post_cutoff_ha</b>: 1.013<br><b>hansen_loss_in_forest2020_ha</b>: 1.013<br><b>tmf_forest2020_ha</b>: 9.81<br><b>tmf_deforested_post_cutoff_ha</b>: 0.0<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0<br><b>first_loss_year</b>: 2023<br><b>notes</b>: only Hansen shows deforestation: check recent imagery</div>`)[0];
+                popup_50e1359db6d517e21ec12a3124d43be5.setContent(html_688c6cc1d3e1effb7a80335965536416);
+            
+        
+
+        geo_json_0092261489a5f71116ef66c729bb16d3.bindPopup(popup_50e1359db6d517e21ec12a3124d43be5)
+        ;
+
+        
+    
+    
+            geo_json_0092261489a5f71116ef66c729bb16d3.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_2683a02877f4d2e0b039a3258082e755_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#d7191c", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_2683a02877f4d2e0b039a3258082e755_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_2683a02877f4d2e0b039a3258082e755 = L.geoJson(null, {
+                onEachFeature: geo_json_2683a02877f4d2e0b039a3258082e755_onEachFeature,
+            
+                style: geo_json_2683a02877f4d2e0b039a3258082e755_styler,
+            ...{
+}
+        });
+
+        function geo_json_2683a02877f4d2e0b039a3258082e755_add (data) {
+            geo_json_2683a02877f4d2e0b039a3258082e755
+                .addData(data);
+        }
+            geo_json_2683a02877f4d2e0b039a3258082e755_add({"features": [{"geometry": {"coordinates": [[[101.990993, -0.17], [101.99079, -0.16901], [101.989784, -0.169055], [101.989305, -0.169665], [101.988991, -0.170486], [101.989727, -0.171197], [101.990531, -0.170666], [101.990993, -0.17]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_2683a02877f4d2e0b039a3258082e755.bindTooltip(
+                `<div>
+                     P02: deforestation_detected
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_e568361b994155d968f5e55197fd059d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_f250b7cb223851e935beb76709997d2b = $(`<div id="html_f250b7cb223851e935beb76709997d2b" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: P02<br><b>status</b>: deforestation_detected<br><b>risk</b>: high<br><b>area_ha</b>: 3.543<br><b>forest2020_ha</b>: 0.0<br><b>forest2020_pct</b>: 0.0<br><b>hansen_loss_post_cutoff_ha</b>: 0.507<br><b>hansen_loss_in_forest2020_ha</b>: 0.0<br><b>tmf_forest2020_ha</b>: 0.516<br><b>tmf_deforested_post_cutoff_ha</b>: 0.179<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0<br><b>notes</b>: only TMF shows deforestation: check recent imagery; TMF maps 2020 forest that GFC2020 does not: baseline disagreement; tree cover loss 2021+ outside GFC2020 forest (often plantation harvest)</div>`)[0];
+                popup_e568361b994155d968f5e55197fd059d.setContent(html_f250b7cb223851e935beb76709997d2b);
+            
+        
+
+        geo_json_2683a02877f4d2e0b039a3258082e755.bindPopup(popup_e568361b994155d968f5e55197fd059d)
+        ;
+
+        
+    
+    
+            geo_json_2683a02877f4d2e0b039a3258082e755.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_2fa67574084839f9367b1670a3d6f447_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1a9641", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_2fa67574084839f9367b1670a3d6f447_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_2fa67574084839f9367b1670a3d6f447 = L.geoJson(null, {
+                onEachFeature: geo_json_2fa67574084839f9367b1670a3d6f447_onEachFeature,
+            
+                style: geo_json_2fa67574084839f9367b1670a3d6f447_styler,
+            ...{
+}
+        });
+
+        function geo_json_2fa67574084839f9367b1670a3d6f447_add (data) {
+            geo_json_2fa67574084839f9367b1670a3d6f447
+                .addData(data);
+        }
+            geo_json_2fa67574084839f9367b1670a3d6f447_add({"features": [{"geometry": {"coordinates": [[[102.252337, 0.25], [102.25106, 0.251329], [102.249479, 0.252283], [102.247465, 0.251221], [102.248153, 0.249111], [102.249605, 0.248269], [102.251627, 0.24796], [102.252337, 0.25]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_2fa67574084839f9367b1670a3d6f447.bindTooltip(
+                `<div>
+                     P03: forest_no_change
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_234ef3db405e7a4ca46e1971e4c08da6 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_7871d2d4432bf542bf74470a3c5e5a62 = $(`<div id="html_7871d2d4432bf542bf74470a3c5e5a62" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: P03<br><b>status</b>: forest_no_change<br><b>risk</b>: low<br><b>area_ha</b>: 16.687<br><b>forest2020_ha</b>: 0.0<br><b>forest2020_pct</b>: 0.0<br><b>hansen_loss_post_cutoff_ha</b>: 0.0<br><b>hansen_loss_in_forest2020_ha</b>: 0.0<br><b>tmf_forest2020_ha</b>: 0.765<br><b>tmf_deforested_post_cutoff_ha</b>: 0.0<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0<br><b>notes</b>: TMF maps 2020 forest that GFC2020 does not: baseline disagreement</div>`)[0];
+                popup_234ef3db405e7a4ca46e1971e4c08da6.setContent(html_7871d2d4432bf542bf74470a3c5e5a62);
+            
+        
+
+        geo_json_2fa67574084839f9367b1670a3d6f447.bindPopup(popup_234ef3db405e7a4ca46e1971e4c08da6)
+        ;
+
+        
+    
+    
+            geo_json_2fa67574084839f9367b1670a3d6f447.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_372881cdf7a2ffccc946507b0d10bef9_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#d7191c", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_372881cdf7a2ffccc946507b0d10bef9_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_372881cdf7a2ffccc946507b0d10bef9 = L.geoJson(null, {
+                onEachFeature: geo_json_372881cdf7a2ffccc946507b0d10bef9_onEachFeature,
+            
+                style: geo_json_372881cdf7a2ffccc946507b0d10bef9_styler,
+            ...{
+}
+        });
+
+        function geo_json_372881cdf7a2ffccc946507b0d10bef9_add (data) {
+            geo_json_372881cdf7a2ffccc946507b0d10bef9
+                .addData(data);
+        }
+            geo_json_372881cdf7a2ffccc946507b0d10bef9_add({"features": [{"geometry": {"coordinates": [[[103.051375, -1.7], [103.051118, -1.698599], [103.049688, -1.698635], [103.049023, -1.69953], [103.048597, -1.700675], [103.04961, -1.701708], [103.050766, -1.700961], [103.051375, -1.7]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_372881cdf7a2ffccc946507b0d10bef9.bindTooltip(
+                `<div>
+                     P04: deforestation_detected
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_affd7d20341e161a9c5fcad1735ca44b = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_3309551b2e277d4c2ecdf61f2793e191 = $(`<div id="html_3309551b2e277d4c2ecdf61f2793e191" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: P04<br><b>status</b>: deforestation_detected<br><b>risk</b>: high<br><b>area_ha</b>: 7.095<br><b>forest2020_ha</b>: 1.287<br><b>forest2020_pct</b>: 18.1<br><b>hansen_loss_post_cutoff_ha</b>: 0.084<br><b>hansen_loss_in_forest2020_ha</b>: 0.076<br><b>tmf_forest2020_ha</b>: 3.522<br><b>tmf_deforested_post_cutoff_ha</b>: 0.008<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0<br><b>first_loss_year</b>: 2024<br><b>notes</b>: only Hansen shows deforestation: check recent imagery</div>`)[0];
+                popup_affd7d20341e161a9c5fcad1735ca44b.setContent(html_3309551b2e277d4c2ecdf61f2793e191);
+            
+        
+
+        geo_json_372881cdf7a2ffccc946507b0d10bef9.bindPopup(popup_affd7d20341e161a9c5fcad1735ca44b)
+        ;
+
+        
+    
+    
+            geo_json_372881cdf7a2ffccc946507b0d10bef9.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_57196a969132020021f11ddbcdc4c4ef_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1a9641", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_57196a969132020021f11ddbcdc4c4ef_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_57196a969132020021f11ddbcdc4c4ef = L.geoJson(null, {
+                onEachFeature: geo_json_57196a969132020021f11ddbcdc4c4ef_onEachFeature,
+            
+                style: geo_json_57196a969132020021f11ddbcdc4c4ef_styler,
+            ...{
+}
+        });
+
+        function geo_json_57196a969132020021f11ddbcdc4c4ef_add (data) {
+            geo_json_57196a969132020021f11ddbcdc4c4ef
+                .addData(data);
+        }
+            geo_json_57196a969132020021f11ddbcdc4c4ef_add({"features": [{"geometry": {"coordinates": [[[102.800843, -1.95], [102.800375, -1.94953], [102.799819, -1.949209], [102.7991, -1.949567], [102.799332, -1.950321], [102.799862, -1.950604], [102.800567, -1.950711], [102.800843, -1.95]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_57196a969132020021f11ddbcdc4c4ef.bindTooltip(
+                `<div>
+                     P05: forest_no_change
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_7a0b79d946815a1b3e276f13d395974f = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_fae9e2e45044420221ee15cec09d4ecc = $(`<div id="html_fae9e2e45044420221ee15cec09d4ecc" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: P05<br><b>status</b>: forest_no_change<br><b>risk</b>: low<br><b>area_ha</b>: 2.084<br><b>forest2020_ha</b>: 2.084<br><b>forest2020_pct</b>: 100.0<br><b>hansen_loss_post_cutoff_ha</b>: 0.0<br><b>hansen_loss_in_forest2020_ha</b>: 0.0<br><b>tmf_forest2020_ha</b>: 2.084<br><b>tmf_deforested_post_cutoff_ha</b>: 0.0<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0<br><b>notes</b>: overlaps Q05 by 1.10 ha</div>`)[0];
+                popup_7a0b79d946815a1b3e276f13d395974f.setContent(html_fae9e2e45044420221ee15cec09d4ecc);
+            
+        
+
+        geo_json_57196a969132020021f11ddbcdc4c4ef.bindPopup(popup_7a0b79d946815a1b3e276f13d395974f)
+        ;
+
+        
+    
+    
+            geo_json_57196a969132020021f11ddbcdc4c4ef.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_9d9ab90dfc81602c7016f1b9c31ece87_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#a6a6a6", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_9d9ab90dfc81602c7016f1b9c31ece87_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_9d9ab90dfc81602c7016f1b9c31ece87 = L.geoJson(null, {
+                onEachFeature: geo_json_9d9ab90dfc81602c7016f1b9c31ece87_onEachFeature,
+            
+                style: geo_json_9d9ab90dfc81602c7016f1b9c31ece87_styler,
+            ...{
+}
+        });
+
+        function geo_json_9d9ab90dfc81602c7016f1b9c31ece87_add (data) {
+            geo_json_9d9ab90dfc81602c7016f1b9c31ece87
+                .addData(data);
+        }
+            geo_json_9d9ab90dfc81602c7016f1b9c31ece87_add({"features": [{"geometry": {"coordinates": [[[110.401843, -1.9], [110.401528, -1.898084], [110.399564, -1.898091], [110.398669, -1.899359], [110.398114, -1.900908], [110.399462, -1.902355], [110.401071, -1.901342], [110.401843, -1.9]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_9d9ab90dfc81602c7016f1b9c31ece87.bindTooltip(
+                `<div>
+                     P06: no_forest_2020
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_fb3daed95dc788ed5a0eaac6a47ec026 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_aec9e29d3a2cc7bed13c2f8c48ede46e = $(`<div id="html_aec9e29d3a2cc7bed13c2f8c48ede46e" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: P06<br><b>status</b>: no_forest_2020<br><b>risk</b>: low<br><b>area_ha</b>: 13.307<br><b>forest2020_ha</b>: 0.0<br><b>forest2020_pct</b>: 0.0<br><b>hansen_loss_post_cutoff_ha</b>: 0.0<br><b>hansen_loss_in_forest2020_ha</b>: 0.0<br><b>tmf_forest2020_ha</b>: 0.0<br><b>tmf_deforested_post_cutoff_ha</b>: 0.0<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0</div>`)[0];
+                popup_fb3daed95dc788ed5a0eaac6a47ec026.setContent(html_aec9e29d3a2cc7bed13c2f8c48ede46e);
+            
+        
+
+        geo_json_9d9ab90dfc81602c7016f1b9c31ece87.bindPopup(popup_fb3daed95dc788ed5a0eaac6a47ec026)
+        ;
+
+        
+    
+    
+            geo_json_9d9ab90dfc81602c7016f1b9c31ece87.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_4b32f3c5b01475c4262a1e5e2898149e_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1a9641", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_4b32f3c5b01475c4262a1e5e2898149e_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_4b32f3c5b01475c4262a1e5e2898149e = L.geoJson(null, {
+                onEachFeature: geo_json_4b32f3c5b01475c4262a1e5e2898149e_onEachFeature,
+            
+                style: geo_json_4b32f3c5b01475c4262a1e5e2898149e_styler,
+            ...{
+}
+        });
+
+        function geo_json_4b32f3c5b01475c4262a1e5e2898149e_add (data) {
+            geo_json_4b32f3c5b01475c4262a1e5e2898149e
+                .addData(data);
+        }
+            geo_json_4b32f3c5b01475c4262a1e5e2898149e_add({"features": [{"geometry": {"coordinates": [[[110.101331, -1.55], [110.100583, -1.549269], [110.099726, -1.5488], [110.098603, -1.549327], [110.098944, -1.550509], [110.099788, -1.550927], [110.100864, -1.551084], [110.101331, -1.55]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_4b32f3c5b01475c4262a1e5e2898149e.bindTooltip(
+                `<div>
+                     P07: forest_no_change
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_beef35950e1e1f7ffee3cb478c00c707 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_fda323cf39595692f993b0441e0be0e6 = $(`<div id="html_fda323cf39595692f993b0441e0be0e6" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: P07<br><b>status</b>: forest_no_change<br><b>risk</b>: low<br><b>area_ha</b>: 5.003<br><b>forest2020_ha</b>: 5.001<br><b>forest2020_pct</b>: 100.0<br><b>hansen_loss_post_cutoff_ha</b>: 0.0<br><b>hansen_loss_in_forest2020_ha</b>: 0.0<br><b>tmf_forest2020_ha</b>: 5.001<br><b>tmf_deforested_post_cutoff_ha</b>: 0.0<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0</div>`)[0];
+                popup_beef35950e1e1f7ffee3cb478c00c707.setContent(html_fda323cf39595692f993b0441e0be0e6);
+            
+        
+
+        geo_json_4b32f3c5b01475c4262a1e5e2898149e.bindPopup(popup_beef35950e1e1f7ffee3cb478c00c707)
+        ;
+
+        
+    
+    
+            geo_json_4b32f3c5b01475c4262a1e5e2898149e.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_1c8b6efb3b76fd9076d219098467c2e2_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#a6a6a6", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_1c8b6efb3b76fd9076d219098467c2e2_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_1c8b6efb3b76fd9076d219098467c2e2 = L.geoJson(null, {
+                onEachFeature: geo_json_1c8b6efb3b76fd9076d219098467c2e2_onEachFeature,
+            
+                style: geo_json_1c8b6efb3b76fd9076d219098467c2e2_styler,
+            ...{
+}
+        });
+
+        function geo_json_1c8b6efb3b76fd9076d219098467c2e2_add (data) {
+            geo_json_1c8b6efb3b76fd9076d219098467c2e2
+                .addData(data);
+        }
+            geo_json_1c8b6efb3b76fd9076d219098467c2e2_add({"features": [{"geometry": {"coordinates": [[[113.901473, -2.2], [113.901245, -2.19844], [113.899636, -2.198408], [113.898916, -2.199478], [113.898489, -2.200727], [113.899558, -2.201934], [113.900893, -2.201119], [113.901473, -2.2]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_1c8b6efb3b76fd9076d219098467c2e2.bindTooltip(
+                `<div>
+                     P08: no_forest_2020
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_05837d4c81bf442472403798e28bc2da = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_2e64d2eb8a8defbb471edbba3a9847e6 = $(`<div id="html_2e64d2eb8a8defbb471edbba3a9847e6" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: P08<br><b>status</b>: no_forest_2020<br><b>risk</b>: low<br><b>area_ha</b>: 8.875<br><b>forest2020_ha</b>: 0.0<br><b>forest2020_pct</b>: 0.0<br><b>hansen_loss_post_cutoff_ha</b>: 0.0<br><b>hansen_loss_in_forest2020_ha</b>: 0.0<br><b>tmf_forest2020_ha</b>: 0.022<br><b>tmf_deforested_post_cutoff_ha</b>: 0.0<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0</div>`)[0];
+                popup_05837d4c81bf442472403798e28bc2da.setContent(html_2e64d2eb8a8defbb471edbba3a9847e6);
+            
+        
+
+        geo_json_1c8b6efb3b76fd9076d219098467c2e2.bindPopup(popup_05837d4c81bf442472403798e28bc2da)
+        ;
+
+        
+    
+    
+            geo_json_1c8b6efb3b76fd9076d219098467c2e2.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_b5ebf4f8fe134077521260c6da2497ef_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1a9641", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_b5ebf4f8fe134077521260c6da2497ef_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_b5ebf4f8fe134077521260c6da2497ef = L.geoJson(null, {
+                onEachFeature: geo_json_b5ebf4f8fe134077521260c6da2497ef_onEachFeature,
+            
+                style: geo_json_b5ebf4f8fe134077521260c6da2497ef_styler,
+            ...{
+}
+        });
+
+        function geo_json_b5ebf4f8fe134077521260c6da2497ef_add (data) {
+            geo_json_b5ebf4f8fe134077521260c6da2497ef
+                .addData(data);
+        }
+            geo_json_b5ebf4f8fe134077521260c6da2497ef_add({"features": [{"geometry": {"coordinates": [[[140.40279, -7.6], [140.401207, -7.598499], [140.399448, -7.597601], [140.397121, -7.598626], [140.397778, -7.60106], [140.399568, -7.601876], [140.401749, -7.602175], [140.40279, -7.6]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_b5ebf4f8fe134077521260c6da2497ef.bindTooltip(
+                `<div>
+                     P09: forest_no_change
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_550a44ce2b83347a75379566a59af8a5 = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_605dc068617c7f24f6b3498a23bea029 = $(`<div id="html_605dc068617c7f24f6b3498a23bea029" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: P09<br><b>status</b>: forest_no_change<br><b>risk</b>: low<br><b>area_ha</b>: 20.847<br><b>forest2020_ha</b>: 20.623<br><b>forest2020_pct</b>: 98.9<br><b>hansen_loss_post_cutoff_ha</b>: 0.0<br><b>hansen_loss_in_forest2020_ha</b>: 0.0<br><b>tmf_forest2020_ha</b>: 17.101<br><b>tmf_deforested_post_cutoff_ha</b>: 0.0<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0</div>`)[0];
+                popup_550a44ce2b83347a75379566a59af8a5.setContent(html_605dc068617c7f24f6b3498a23bea029);
+            
+        
+
+        geo_json_b5ebf4f8fe134077521260c6da2497ef.bindPopup(popup_550a44ce2b83347a75379566a59af8a5)
+        ;
+
+        
+    
+    
+            geo_json_b5ebf4f8fe134077521260c6da2497ef.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_46bf08bac635233545e648dd803eaf54_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#a6a6a6", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_46bf08bac635233545e648dd803eaf54_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_46bf08bac635233545e648dd803eaf54 = L.geoJson(null, {
+                onEachFeature: geo_json_46bf08bac635233545e648dd803eaf54_onEachFeature,
+            
+                style: geo_json_46bf08bac635233545e648dd803eaf54_styler,
+            ...{
+}
+        });
+
+        function geo_json_46bf08bac635233545e648dd803eaf54_add (data) {
+            geo_json_46bf08bac635233545e648dd803eaf54
+                .addData(data);
+        }
+            geo_json_46bf08bac635233545e648dd803eaf54_add({"features": [{"geometry": {"coordinates": [[[[110.45, -1.947], [110.45150000000001, -1.9485], [110.45, -1.95], [110.45, -1.947]]], [[[110.453, -1.95], [110.45150000000001, -1.9485], [110.453, -1.947], [110.453, -1.95]]]], "type": "MultiPolygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_46bf08bac635233545e648dd803eaf54.bindTooltip(
+                `<div>
+                     Q01: no_forest_2020
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_b62f97916903dc18d220973a8be9926d = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_808e7761e5a92e5d92732558db6dc14c = $(`<div id="html_808e7761e5a92e5d92732558db6dc14c" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: Q01<br><b>status</b>: no_forest_2020<br><b>risk</b>: low<br><b>area_ha</b>: 5.536<br><b>forest2020_ha</b>: 0.0<br><b>forest2020_pct</b>: 0.0<br><b>hansen_loss_post_cutoff_ha</b>: 0.422<br><b>hansen_loss_in_forest2020_ha</b>: 0.0<br><b>tmf_forest2020_ha</b>: 0.0<br><b>tmf_deforested_post_cutoff_ha</b>: 0.0<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0<br><b>notes</b>: repaired invalid geometry (Self-intersection[110.4515 -1.9485]); tree cover loss 2021+ outside GFC2020 forest (often plantation harvest)</div>`)[0];
+                popup_b62f97916903dc18d220973a8be9926d.setContent(html_808e7761e5a92e5d92732558db6dc14c);
+            
+        
+
+        geo_json_46bf08bac635233545e648dd803eaf54.bindPopup(popup_b62f97916903dc18d220973a8be9926d)
+        ;
+
+        
+    
+    
+            geo_json_46bf08bac635233545e648dd803eaf54.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+        function geo_json_f553ea75e222245eb83e31be64b0c65c_styler(feature) {
+            switch(feature.id) {
+                default:
+                    return {"color": "#1a9641", "fillOpacity": 0.35, "weight": 2};
+            }
+        }
+
+        function geo_json_f553ea75e222245eb83e31be64b0c65c_onEachFeature(feature, layer) {
+            (function propagate(parent){
+                if (typeof parent.eachLayer !== "function") {return;}
+                parent.eachLayer(function (child) {
+                    if (child.feature === undefined) { child.feature = feature; }
+                    propagate(child);
+                })
+            })(layer)
+
+            layer.on({
+            });
+        };
+        var geo_json_f553ea75e222245eb83e31be64b0c65c = L.geoJson(null, {
+                onEachFeature: geo_json_f553ea75e222245eb83e31be64b0c65c_onEachFeature,
+            
+                style: geo_json_f553ea75e222245eb83e31be64b0c65c_styler,
+            ...{
+}
+        });
+
+        function geo_json_f553ea75e222245eb83e31be64b0c65c_add (data) {
+            geo_json_f553ea75e222245eb83e31be64b0c65c
+                .addData(data);
+        }
+            geo_json_f553ea75e222245eb83e31be64b0c65c_add({"features": [{"geometry": {"coordinates": [[[102.801225, -1.9502], [102.800836, -1.949779], [102.800332, -1.949464], [102.799702, -1.949816], [102.799928, -1.950475], [102.800373, -1.950755], [102.801022, -1.950854], [102.801225, -1.9502]]], "type": "Polygon"}, "id": "0", "type": "Feature"}], "type": "FeatureCollection"});
+
+        
+    
+            geo_json_f553ea75e222245eb83e31be64b0c65c.bindTooltip(
+                `<div>
+                     Q05: forest_no_change
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+        var popup_0dcd178c442f1759b214e2cd1afb69aa = L.popup({
+  "maxWidth": 350,
+});
+
+        
+            
+                var html_88b8d11bd798aa5618b439a94db73aee = $(`<div id="html_88b8d11bd798aa5618b439a94db73aee" style="width: 100.0%; height: 100.0%;"><b>plot_id</b>: Q05<br><b>status</b>: forest_no_change<br><b>risk</b>: low<br><b>area_ha</b>: 1.67<br><b>forest2020_ha</b>: 1.669<br><b>forest2020_pct</b>: 100.0<br><b>hansen_loss_post_cutoff_ha</b>: 0.0<br><b>hansen_loss_in_forest2020_ha</b>: 0.0<br><b>tmf_forest2020_ha</b>: 1.669<br><b>tmf_deforested_post_cutoff_ha</b>: 0.0<br><b>tmf_degraded_post_cutoff_ha</b>: 0.0<br><b>notes</b>: overlaps P05 by 1.10 ha</div>`)[0];
+                popup_0dcd178c442f1759b214e2cd1afb69aa.setContent(html_88b8d11bd798aa5618b439a94db73aee);
+            
+        
+
+        geo_json_f553ea75e222245eb83e31be64b0c65c.bindPopup(popup_0dcd178c442f1759b214e2cd1afb69aa)
+        ;
+
+        
+    
+    
+            geo_json_f553ea75e222245eb83e31be64b0c65c.addTo(map_54c0423b9b9994d4d02db9d9946d08f8);
+        
+    
+            map_54c0423b9b9994d4d02db9d9946d08f8.fitBounds(
+                [[-7.602175, 101.948046], [0.252283, 140.40279]],
+                {}
+            );
+        
+</script>
+</html>

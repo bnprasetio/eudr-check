@@ -1,0 +1,16 @@
+plot_id,qa_status,area_ha,analysed,notes
+P01,ok,10.022,True,
+P02,ok,3.5435,True,
+P03,ok,16.6872,True,
+P04,ok,7.095,True,
+P05,ok,2.0844,True,overlaps Q05 by 1.10 ha
+P06,ok,13.3069,True,
+P07,ok,5.0026,True,
+P08,ok,8.8753,True,
+P09,ok,20.8468,True,
+Q01,repaired,5.536,True,repaired invalid geometry (Self-intersection[110.4515 -1.9485])
+Q02,outside_aoi,,False,outside the Indonesia bounding box; coordinates look like lat/lon instead of lon/lat
+Q03,sliver,0.0025,False,area 0.0025 ha below 0.01 ha
+Q04,point,,False,point geometry: allowed by EUDR only for plots under 4 ha; supply a polygon for area statistics
+Q05,ok,1.6698,True,overlaps P05 by 1.10 ha
+P04,duplicate_id,2.5044,False,plot_id already used by an earlier plot; excluded

@@ -1,0 +1,12 @@
+plot_id,status,risk,area_ha,forest2020_ha,forest2020_pct,hansen_loss_post_cutoff_ha,hansen_loss_in_forest2020_ha,tmf_forest2020_ha,tmf_deforested_post_cutoff_ha,tmf_degraded_post_cutoff_ha,first_loss_year,notes
+P01,deforestation_detected,high,10.022,9.859,98.4,1.013,1.013,9.81,0.0,0.0,2023,only Hansen shows deforestation: check recent imagery
+P02,deforestation_detected,high,3.543,0.0,0.0,0.507,0.0,0.516,0.179,0.0,,only TMF shows deforestation: check recent imagery; TMF maps 2020 forest that GFC2020 does not: baseline disagreement; tree cover loss 2021+ outside GFC2020 forest (often plantation harvest)
+P03,forest_no_change,low,16.687,0.0,0.0,0.0,0.0,0.765,0.0,0.0,,TMF maps 2020 forest that GFC2020 does not: baseline disagreement
+P04,deforestation_detected,high,7.095,1.287,18.1,0.084,0.076,3.522,0.008,0.0,2024,only Hansen shows deforestation: check recent imagery
+P05,forest_no_change,low,2.084,2.084,100.0,0.0,0.0,2.084,0.0,0.0,,overlaps Q05 by 1.10 ha
+P06,no_forest_2020,low,13.307,0.0,0.0,0.0,0.0,0.0,0.0,0.0,,
+P07,forest_no_change,low,5.003,5.001,100.0,0.0,0.0,5.001,0.0,0.0,,
+P08,no_forest_2020,low,8.875,0.0,0.0,0.0,0.0,0.022,0.0,0.0,,
+P09,forest_no_change,low,20.847,20.623,98.9,0.0,0.0,17.101,0.0,0.0,,
+Q01,no_forest_2020,low,5.536,0.0,0.0,0.422,0.0,0.0,0.0,0.0,,repaired invalid geometry (Self-intersection[110.4515 -1.9485]); tree cover loss 2021+ outside GFC2020 forest (often plantation harvest)
+Q05,forest_no_change,low,1.67,1.669,100.0,0.0,0.0,1.669,0.0,0.0,,overlaps P05 by 1.10 ha
